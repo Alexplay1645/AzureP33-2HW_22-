@@ -1,0 +1,64 @@
+﻿@model AzureP33.Models.Home.HomeIndexViewModel
+
+<div class="text-center">
+    <h1 class="display-4">
+        Хмарні технології і використання Microsoft Azure під час розробки додатків
+    </h1>
+</div>
+
+<h2 class="display-5 mt-4">Перекладач</h2>
+
+<form method="get" class="d-flex mt-4">
+
+    <div class="flex-grow-1"></div>
+
+    <!-- Левая колонка -->
+    <div class="flex-grow-1">
+        <label class="form-label">Текст, що буде перекладатись</label>
+
+        <select class="form-select mb-2" name="LangFrom">
+            <option selected>Українська</option>
+            <option>English</option>
+            <option>German</option>
+        </select>
+
+        <textarea name="OriginalText"
+                  class="form-control"
+                  rows="3">@Model?.FormModel?.OriginalText</textarea>
+
+        @if (!string.IsNullOrEmpty(Model?.ErrorMessage))
+        {
+            <div class="text-danger mt-2">
+                @Model.ErrorMessage
+            </div>
+        }
+    </div>
+
+    <!-- Кнопка -->
+    <span class="flex-grow-0 m-3">
+        <button type="submit"
+                class="btn btn-outline-success mt-4"
+                name="Action"
+                value="translate">
+            <i class="bi bi-translate"></i>
+        </button>
+    </span>
+
+    <!-- Правая колонка -->
+    <div class="flex-grow-1">
+        <label class="form-label">Результат перекладу</label>
+
+        <select class="form-select mb-2" name="LangTo">
+            <option selected>English</option>
+            <option>Українська</option>
+            <option>German</option>
+        </select>
+
+        <textarea readonly
+                  class="form-control"
+                  rows="3">@Model?.ResultText</textarea>
+    </div>
+
+    <div class="flex-grow-1"></div>
+
+</form>
